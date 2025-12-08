@@ -6,6 +6,7 @@ import os
 from typing import Dict, Any, Optional
 from langchain_openai import ChatOpenAI
 from langchain_core.messages import HumanMessage, SystemMessage
+from ..utils.openrouter_client import create_llm
 
 
 class BaseAgent:
@@ -16,18 +17,10 @@ class BaseAgent:
         Initialize the base agent.
         
         Args:
-            model_name: OpenAI model to use
+            model_name: OpenAI model to use (or OpenRouter model if USE_OPENROUTER=true)
             temperature: Temperature for LLM responses
         """
-        api_key = os.getenv("OPENAI_API_KEY")
-        if not api_key:
-            raise ValueError("OPENAI_API_KEY environment variable is required")
-        
-        self.llm = ChatOpenAI(
-            model=model_name,
-            temperature=temperature,
-            api_key=api_key
-        )
+        self.llm = create_llm(model_name=model_name, temperature=temperature)
         self.model_name = model_name
     
     def process(self, input_data: Dict[str, Any]) -> Dict[str, Any]:
