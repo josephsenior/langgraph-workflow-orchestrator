@@ -2,12 +2,12 @@
 Approval workflow example using LangGraph.
 """
 
-from typing import Dict, Any
-from ..workflows.base_workflow import BaseWorkflow
-from ..nodes.llm_node import LLMNode
-from ..nodes.approval_node import ApprovalNode
-from ..agents.base_agent import BaseAgent
 from langgraph.graph import END
+
+from ..agents.base_agent import BaseAgent
+from ..nodes.approval_node import ApprovalNode
+from ..nodes.llm_node import LLMNode
+from ..workflows.base_workflow import BaseWorkflow
 
 
 class ApprovalWorkflow(BaseWorkflow):

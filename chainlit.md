@@ -8,7 +8,7 @@ This system shows how to build complex, stateful agent workflows with conditiona
 
 ## Quick Start
 
-1. Set your OPENAI_API_KEY in the .env file
+1. Set your GEMINI_API_KEY in the .env file
 2. Run `chainlit run frontend/chainlit_app.py`
 3. Type `help` to see available commands
 4. Try `workflows` to see all available workflows
@@ -19,3 +19,4 @@ This system shows how to build complex, stateful agent workflows with conditiona
 - **LangGraph Docs:** Learn more about LangGraph at https://langchain-ai.github.io/langgraph/
 
 Happy coding!
+

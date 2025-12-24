@@ -2,10 +2,12 @@
 Base workflow class using LangGraph.
 """
 
-from typing import Dict, Any, List, Optional
-from langgraph.graph import StateGraph, END
+from typing import Any, Dict, Optional
+
 from langgraph.checkpoint.memory import MemorySaver
-from ..models import WorkflowState, WorkflowStatus
+from langgraph.graph import StateGraph
+
+from ..models import WorkflowState
 from ..nodes.base_node import BaseNode
 
 
@@ -124,7 +126,7 @@ class BaseWorkflow:
         try:
             # Try to get Mermaid representation
             return self.compiled_graph.get_graph().draw_mermaid()
-        except:
+        except Exception:
             # Fallback to simple text representation
             return str(self.compiled_graph.get_graph())
 

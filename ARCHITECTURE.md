@@ -173,7 +173,7 @@ Here's what makes this system useful:
 I kept the stack simple and focused:
 - **LangGraph**: Does the heavy lifting for workflow orchestration
 - **LangChain**: Provides the agent framework and LLM integration
-- **OpenAI API**: For LLM access (you could swap this out for other providers)
+- **Gemini API**: For LLM access (you could swap this out for other providers)
 - **Gradio**: Modern UI framework that's easy to use and looks good
 - **Pydantic**: For state validation and type safety
 
@@ -187,4 +187,5 @@ If you're running this in production, here are some things to track:
 - State transition accuracy (are workflows following the right paths)
 
 These metrics help you understand if your workflows are working well and where you might need to improve things.
+
 

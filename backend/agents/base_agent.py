@@ -2,10 +2,10 @@
 Base agent class for workflow agents.
 """
 
-import os
-from typing import Dict, Any, Optional
-from langchain_openai import ChatOpenAI
+from typing import Any, Dict, Optional
+
 from langchain_core.messages import HumanMessage, SystemMessage
+
 from ..utils.openrouter_client import create_llm
 
 
@@ -17,7 +17,7 @@ class BaseAgent:
         Initialize the base agent.
         
         Args:
-            model_name: OpenAI model to use (or OpenRouter model if USE_OPENROUTER=true)
+            model_name: Gemini model name to use
             temperature: Temperature for LLM responses
         """
         self.llm = create_llm(model_name=model_name, temperature=temperature)
@@ -53,4 +53,5 @@ class BaseAgent:
         
         response = self.llm.invoke(messages)
         return response.content
+
 

@@ -12,10 +12,10 @@ pip install -r requirements.txt
 Then set up your API key. Create a `.env` file in the project root:
 ```bash
 # Create .env file
-echo "OPENAI_API_KEY=sk-your-key-here" > .env
+echo "GEMINI_API_KEY=sk-your-key-here" > .env
 ```
 
-Just replace `sk-your-key-here` with your actual OpenAI API key.
+Just replace `sk-your-key-here` with your actual Gemini API key.
 
 ## Running the Application
 
@@ -110,7 +110,7 @@ The conditional workflow acts like a smart router. It looks at incoming tasks, f
 
 Ran into an issue? Here are some common problems and how to fix them:
 
-**Error: "OPENAI_API_KEY environment variable is required"**
+**Error: "GEMINI_API_KEY environment variable is required"**
 - Make sure you created a `.env` file in the project root
 - Double-check that your API key is in there (no quotes needed)
 - Restart the application after creating or editing the `.env` file
@@ -135,4 +135,5 @@ Once you've got the basics working, here's what you can do next:
 - Integrate with your own tools and agents - the system is designed to be extensible
 
 The code is pretty well documented, so you should be able to figure out how to customize things for your needs. If you build something cool, I'd love to see it!
+
 

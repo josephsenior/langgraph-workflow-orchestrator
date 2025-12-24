@@ -2,9 +2,8 @@
 Human approval node for workflows.
 """
 
-from typing import Dict, Any, Optional
-from ..nodes.base_node import BaseNode
 from ..models import WorkflowState
+from ..nodes.base_node import BaseNode
 
 
 class ApprovalNode(BaseNode):

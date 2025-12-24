@@ -2,9 +2,10 @@
 Conditional routing node for workflows.
 """
 
-from typing import Dict, Any, Callable
-from ..nodes.base_node import BaseNode
+from typing import Callable
+
 from ..models import WorkflowState
+from ..nodes.base_node import BaseNode
 
 
 class ConditionalNode(BaseNode):

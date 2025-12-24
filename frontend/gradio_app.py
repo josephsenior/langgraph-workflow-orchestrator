@@ -2,22 +2,22 @@
 Gradio UI for LangGraph Workflow Orchestration Agent.
 """
 
-import gradio as gr
 import json
-from typing import Dict, Any, List
 import sys
 from pathlib import Path
+from typing import Any, Dict, List
+
+import gradio as gr
 
 # Add backend to path
 backend_path = Path(__file__).parent.parent / "backend"
 sys.path.insert(0, str(backend_path.parent))
 
-from backend.workflows.approval_workflow import ApprovalWorkflow
-from backend.workflows.parallel_workflow import ParallelWorkflow
-from backend.workflows.iterative_workflow import IterativeWorkflow
-from backend.workflows.conditional_workflow import ConditionalWorkflow
-from backend.workflows.base_workflow import BaseWorkflow
-from backend.models import WorkflowState
+from backend.workflows.approval_workflow import ApprovalWorkflow  # noqa: E402
+from backend.workflows.base_workflow import BaseWorkflow  # noqa: E402
+from backend.workflows.conditional_workflow import ConditionalWorkflow  # noqa: E402
+from backend.workflows.iterative_workflow import IterativeWorkflow  # noqa: E402
+from backend.workflows.parallel_workflow import ParallelWorkflow  # noqa: E402
 
 
 class WorkflowUI:
@@ -44,7 +44,7 @@ class WorkflowUI:
             self.workflows["conditional"].compile()
         except Exception as e:
             print(f"Warning: Could not initialize workflows: {e}")
-            print("Make sure you have set OPENAI_API_KEY in your .env file")
+            print("Make sure you have set GEMINI_API_KEY in your .env file")
             # Don't raise - let the UI start so user can see the error message
     
     def get_workflow_list(self) -> List[str]:
@@ -83,7 +83,7 @@ class WorkflowUI:
             # Parse input data
             try:
                 data = json.loads(input_data) if input_data else {}
-            except:
+            except Exception:
                 data = {"content": input_data} if input_data else {}
             
             # Prepare initial state
@@ -136,7 +136,7 @@ def create_ui():
             app = gr.Blocks(title="LangGraph Workflow Orchestration", theme=gr.themes.Soft())
         else:
             app = gr.Blocks(title="LangGraph Workflow Orchestration")
-    except:
+    except Exception:
         # Fallback if inspection fails
         app = gr.Blocks(title="LangGraph Workflow Orchestration")
     
@@ -157,7 +157,7 @@ def create_ui():
                         )
                         
                         if not workflow_choices:
-                            gr.Markdown("**Warning:** No workflows available. Please set OPENAI_API_KEY in your .env file.")
+                            gr.Markdown("**Warning:** No workflows available. Please set GEMINI_API_KEY in your .env file.")
                         
                         input_data = gr.Textbox(
                             label="Input Data (JSON or text)",
@@ -188,7 +188,7 @@ def create_ui():
                 def safe_execute(workflow_name, input_data, thread_id):
                     """Execute workflow with error handling."""
                     if not workflow_name or workflow_name not in ui.workflows:
-                        error_msg = "Error: No workflow selected or workflows not initialized. Check that OPENAI_API_KEY is set in your .env file."
+                        error_msg = "Error: No workflow selected or workflows not initialized. Check that GEMINI_API_KEY is set in your .env file."
                         return error_msg, "{}"
                     status, output = ui.execute_workflow(workflow_name, input_data, thread_id)
                     return status, output
@@ -236,14 +236,14 @@ def create_ui():
             # Monitoring Tab
             with gr.Tab("Execution Monitor"):
                 gr.Markdown("### Workflow Execution History")
-                execution_log = gr.Textbox(
+                _ = gr.Textbox(
                     label="Execution Log",
                     lines=10,
                     interactive=False
                 )
                 
                 gr.Markdown("### Real-time Status")
-                status_monitor = gr.Textbox(
+                _ = gr.Textbox(
                     label="Current Status",
                     interactive=False
                 )
@@ -290,4 +290,5 @@ def create_ui():
 if __name__ == "__main__":
     app = create_ui()
     app.launch(server_name="0.0.0.0", server_port=7860, share=False)
+
 

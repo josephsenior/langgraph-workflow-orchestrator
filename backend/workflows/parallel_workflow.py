@@ -2,11 +2,11 @@
 Parallel processing workflow example.
 """
 
-from typing import Dict, Any
-from ..workflows.base_workflow import BaseWorkflow
-from ..nodes.llm_node import LLMNode
-from ..agents.base_agent import BaseAgent
 from langgraph.graph import END
+
+from ..agents.base_agent import BaseAgent
+from ..nodes.llm_node import LLMNode
+from ..workflows.base_workflow import BaseWorkflow
 
 
 class ParallelWorkflow(BaseWorkflow):

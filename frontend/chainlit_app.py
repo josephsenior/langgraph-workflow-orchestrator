@@ -3,21 +3,22 @@ Chainlit UI for LangGraph Workflow Orchestration Agent.
 Chainlit is perfect for agent applications and supports markdown with Mermaid diagrams.
 """
 
-import chainlit as cl
 import json
-from typing import Dict, Any, List
 import sys
 from pathlib import Path
+from typing import Any, Dict, List
+
+import chainlit as cl
 
 # Add backend to path
 backend_path = Path(__file__).parent.parent / "backend"
 sys.path.insert(0, str(backend_path.parent))
 
-from backend.workflows.approval_workflow import ApprovalWorkflow
-from backend.workflows.parallel_workflow import ParallelWorkflow
-from backend.workflows.iterative_workflow import IterativeWorkflow
-from backend.workflows.conditional_workflow import ConditionalWorkflow
-from backend.workflows.base_workflow import BaseWorkflow
+from backend.workflows.approval_workflow import ApprovalWorkflow  # noqa: E402
+from backend.workflows.base_workflow import BaseWorkflow  # noqa: E402
+from backend.workflows.conditional_workflow import ConditionalWorkflow  # noqa: E402
+from backend.workflows.iterative_workflow import IterativeWorkflow  # noqa: E402
+from backend.workflows.parallel_workflow import ParallelWorkflow  # noqa: E402
 
 
 class WorkflowManager:
@@ -44,7 +45,7 @@ class WorkflowManager:
             self.workflows["conditional"].compile()
         except Exception as e:
             print(f"Warning: Could not initialize workflows: {e}")
-            print("Make sure you have set OPENAI_API_KEY in your .env file")
+            print("Make sure you have set GEMINI_API_KEY in your .env file")
     
     def get_workflow_list(self) -> List[str]:
         """Get list of available workflows."""
@@ -80,7 +81,7 @@ class WorkflowManager:
             # Parse input data
             try:
                 data = json.loads(input_data) if input_data else {}
-            except:
+            except Exception:
                 data = {"content": input_data} if input_data else {}
             
             # Prepare initial state
@@ -156,7 +157,7 @@ async def main(message: cl.Message):
         workflows = workflow_manager.get_workflow_list()
         if not workflows:
             await cl.Message(
-                content="**No workflows available.**\n\nPlease set OPENAI_API_KEY in your .env file to initialize workflows."
+                content="**No workflows available.**\n\nPlease set GEMINI_API_KEY in your .env file to initialize workflows."
             ).send()
             return
         
@@ -293,4 +294,5 @@ async def on_action(action):
         await cl.Message(
             content=f"**Error:** {result.get('error', 'Unknown error')}"
         ).send()
+
 

@@ -1,4 +1,9 @@
-# LangGraph Workflow Orchestration Agent
+﻿#  LangGraph Workflow Orchestration Agent
+
+[![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![LangGraph](https://img.shields.io/badge/LangGraph-0.1+-blue.svg)](https://github.com/langchain-ai/langgraph)
+[![Chainlit](https://img.shields.io/badge/Chainlit-1.0+-green.svg)](https://chainlit.io/)
 
 I built this to show how you can create production-ready agent systems using LangGraph's state machine approach. Instead of simple linear chains, this demonstrates how to build complex workflows that can branch conditionally, run things in parallel, recover from errors, and even pause to ask humans for input when needed.
 
@@ -64,7 +69,6 @@ pip install -r requirements.txt
 ```bash
 cp .env.example .env
 # Edit .env and add your API keys
-# For OpenRouter free models, see OPENROUTER_SETUP.md
 ```
 
 ## Usage
@@ -177,7 +181,7 @@ This makes it much easier to build workflows that actually work in production, n
 
 - **LangGraph**: Workflow orchestration and state machines
 - **LangChain**: Agent framework
-- **OpenAI API**: LLM access
+- **Gemini API**: LLM access
 - **Chainlit**: Chat-based UI framework with Mermaid support
 - **Pydantic**: State validation
 
@@ -211,11 +215,28 @@ There's always more to build. Some things I'm thinking about:
 - Cost tracking (know how much each workflow costs to run)
 - A more advanced monitoring dashboard
 
-## License
+##  Tech Stack
+
+- **LangGraph**: Workflow orchestration and state machines
+- **LangChain**: Agent framework
+- **Chainlit**: Chat-based UI with Mermaid support
+- **Pydantic**: State validation
+- **Python 3.8+**: Core language
+
+##  Use Cases
+
+- **Workflow Automation**: Complex multi-step workflows with conditional routing
+- **Approval Processes**: Human-in-the-loop approval workflows
+- **Parallel Processing**: Execute multiple tasks simultaneously
+- **Iterative Refinement**: Self-improving workflows with loops
+- **State Management**: Explicit workflow state tracking
+
+##  Contributing
+
+If you build something cool with this or find a bug, I'd love to see it. Pull requests are always welcome!
+
+##  License
 
 MIT License - use it however you want.
 
-## Contributing
-
-If you build something cool with this or find a bug, I'd love to see it. Pull requests are always welcome!
 

@@ -2,10 +2,9 @@
 LLM-based workflow node.
 """
 
-from typing import Dict, Any
-from ..nodes.base_node import BaseNode
-from ..models import WorkflowState
 from ..agents.base_agent import BaseAgent
+from ..models import WorkflowState
+from ..nodes.base_node import BaseNode
 
 
 class LLMNode(BaseNode):
