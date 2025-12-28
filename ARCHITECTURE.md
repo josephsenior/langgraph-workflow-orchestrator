@@ -21,83 +21,63 @@ Here's how I structured everything:
 ### 1. Core Workflow System
 
 #### Workflow Engine
-This is the brain of the system. It manages everything - executing workflows, handling state transitions, coordinating nodes, and making sure checkpoints are saved so you can recover if something goes wrong.
+The workflow logic is encapsulated within the `BaseWorkflow` class in [base_workflow.py](file:///c:/Users/GIGABYTE/Desktop/Portfolio/langgraph_workflow_agent/backend/workflows/base_workflow.py). It manages the `StateGraph` compilation, node execution, and checkpointing using LangGraph's `MemorySaver`.
 
 #### State Management
-I use Pydantic models to define the workflow state, which gives you automatic validation and type safety. The state flows through the workflow, getting updated at each step. Everything is validated before moving to the next node.
+We use Pydantic models in [models.py](file:///c:/Users/GIGABYTE/Desktop/Portfolio/langgraph_workflow_agent/backend/models.py) to define the `WorkflowState`. This provides type safety and validation as the state transitions between nodes.
 
 #### Node System
-Nodes are where the actual work happens. Each node has a specific job - maybe it calls an LLM, maybe it runs a tool, maybe it just processes data. They all follow the same interface, so you can mix and match them easily.
+Nodes are individual units of work located in the `backend/nodes/` directory. Each node (e.g., [llm_node.py](file:///c:/Users/GIGABYTE/Desktop/Portfolio/langgraph_workflow_agent/backend/nodes/llm_node.py)) implements an `execute` method that takes the current state and returns an update.
 
 ### 2. Workflow Types
 
-I've built four different workflow types to show different patterns:
+We've implemented several common agentic patterns:
 
 #### Approval Workflow
-This one follows a simple pattern: prepare something, submit it for review, wait for human approval, then continue based on the decision. It's perfect for scenarios where you need a human in the loop - maybe reviewing content before it goes live, or approving code deployments.
+Located in [approval_workflow.py](file:///c:/Users/GIGABYTE/Desktop/Portfolio/langgraph_workflow_agent/backend/workflows/approval_workflow.py). It demonstrates Human-in-the-loop (HITL) capabilities by pausing for approval before proceeding to execution.
 
 #### Parallel Processing Workflow
-Instead of doing things one at a time, this workflow splits work across multiple agents that run simultaneously. When they're all done, it merges everything back together. Great for when you have independent tasks that don't depend on each other.
+Located in [parallel_workflow.py](file:///c:/Users/GIGABYTE/Desktop/Portfolio/langgraph_workflow_agent/backend/workflows/parallel_workflow.py). Shows how to branch a workflow into multiple parallel nodes and aggregate results.
 
 #### Conditional Branching Workflow
-This workflow analyzes the input, makes a decision, and routes to different processing paths. Think of it like a smart router that knows which agent should handle which type of task. After all the branches complete, everything merges back together.
+Located in [conditional_workflow.py](file:///c:/Users/GIGABYTE/Desktop/Portfolio/langgraph_workflow_agent/backend/workflows/conditional_workflow.py). Uses conditional edges to route the workflow based on analysis of the current state.
 
 #### Iterative Refinement Workflow
-Sometimes the first try isn't good enough. This workflow generates something, reviews it, and if it doesn't meet the quality threshold, it refines and tries again. It keeps looping until it's happy with the result.
-
-#### Multi-Agent Collaboration Workflow
-This is more of a pattern than a specific workflow - it shows how you can have a coordinator agent that delegates to specialized agents, then synthesizes all their results. Useful for complex tasks that need multiple perspectives.
+Located in [iterative_workflow.py](file:///c:/Users/GIGABYTE/Desktop/Portfolio/langgraph_workflow_agent/backend/workflows/iterative_workflow.py). Implements a loop where the agent generates, reviews, and refines its output until quality criteria are met.
 
 ### 3. Advanced Features
 
-I've included several features that make this production-ready:
-
 #### Error Handling & Recovery
-Things go wrong sometimes. The system includes retry logic with exponential backoff (so it doesn't hammer APIs), fallback nodes you can route to if something fails, proper error state handling, and checkpoint recovery so you can resume from where you left off.
+The system leverages LangGraph's checkpointing (in [base_workflow.py](file:///c:/Users/GIGABYTE/Desktop/Portfolio/langgraph_workflow_agent/backend/workflows/base_workflow.py)) to allow workflows to be resumed and state to be persisted.
 
 #### Human-in-the-Loop
-Sometimes you need humans to make decisions. The system supports approval nodes (pause and wait for approval), input request nodes (ask for information), notification nodes (let people know what's happening), and escalation handling (when things need attention).
-
-#### Monitoring & Observability
-You can't fix what you can't see. The system tracks workflow execution, provides node-level metrics, logs state transitions, and monitors performance. This makes debugging much easier.
-
-#### Persistence
-Workflows can be long-running, so everything is persisted. You can save workflow state, manage checkpoints, resume from any checkpoint, and keep a history of all executions. This is crucial for production systems.
+The [approval_node.py](file:///c:/Users/GIGABYTE/Desktop/Portfolio/langgraph_workflow_agent/backend/nodes/approval_node.py) demonstrates how to pause execution and wait for external input, a key requirement for production agent systems.
 
 ## File Structure
 
 ```
 langgraph_workflow_agent/
 ├── backend/
-│   ├── workflows/
-│   │   ├── __init__.py
+│   ├── workflows/          # LangGraph graph definitions
 │   │   ├── base_workflow.py
 │   │   ├── approval_workflow.py
 │   │   ├── parallel_workflow.py
 │   │   ├── conditional_workflow.py
-│   │   ├── iterative_workflow.py
-│   │   └── multi_agent_workflow.py
-│   ├── nodes/
-│   │   ├── __init__.py
+│   │   └── iterative_workflow.py
+│   ├── nodes/              # Logic for individual graph nodes
 │   │   ├── base_node.py
 │   │   ├── llm_node.py
-│   │   ├── tool_node.py
 │   │   ├── approval_node.py
-│   │   ├── conditional_node.py
-│   │   └── aggregation_node.py
-│   ├── core/
-│   │   ├── __init__.py
-│   │   ├── workflow_engine.py
-│   │   ├── state_manager.py
-│   │   ├── checkpoint_manager.py
-│   │   └── workflow_registry.py
-│   ├── agents/
-│   │   ├── __init__.py
-│   │   ├── base_agent.py
-│   │   └── specialized_agents.py
-│   └── models.py
-├── frontend/
-│   └── gradio_app.py
+│   │   └── conditional_node.py
+│   ├── agents/             # Agent wrappers for LLMs
+│   │   └── base_agent.py
+│   ├── core/               # Core system utilities
+│   └── models.py           # Pydantic & TypedDict models
+├── frontend/               # UI implementations
+│   ├── chainlit_app.py     # Main Chat UI
+│   └── gradio_app.py       # Alternative UI
+└── requirements.txt
+```
 ├── data/
 │   ├── workflows/
 │   └── history/

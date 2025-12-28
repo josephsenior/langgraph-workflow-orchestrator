@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 
 class WorkflowStatus(str, Enum):
     """Status of a workflow execution."""
+
     PENDING = "pending"
     RUNNING = "running"
     PAUSED = "paused"
@@ -22,6 +23,7 @@ class WorkflowStatus(str, Enum):
 
 class NodeStatus(str, Enum):
     """Status of a workflow node."""
+
     PENDING = "pending"
     RUNNING = "running"
     COMPLETED = "completed"
@@ -31,6 +33,7 @@ class NodeStatus(str, Enum):
 
 class WorkflowState(TypedDict):
     """State that flows through the LangGraph workflow."""
+
     messages: List[BaseMessage]
     data: Dict[str, Any]
     metadata: Dict[str, Any]
@@ -44,6 +47,7 @@ class WorkflowState(TypedDict):
 
 class WorkflowExecution(BaseModel):
     """Represents a workflow execution instance."""
+
     id: str
     workflow_name: str
     status: WorkflowStatus = WorkflowStatus.PENDING
@@ -57,6 +61,7 @@ class WorkflowExecution(BaseModel):
 
 class WorkflowNode(BaseModel):
     """Represents a node in a workflow."""
+
     id: str
     name: str
     node_type: str
@@ -71,6 +76,7 @@ class WorkflowNode(BaseModel):
 
 class WorkflowDefinition(BaseModel):
     """Definition of a workflow."""
+
     name: str
     description: str
     nodes: List[Dict[str, Any]]
@@ -82,9 +88,9 @@ class WorkflowDefinition(BaseModel):
 
 class Checkpoint(BaseModel):
     """Workflow checkpoint for recovery."""
+
     id: str
     workflow_id: str
     state: Dict[str, Any]
     node_id: str
     created_at: datetime = Field(default_factory=datetime.now)
-
