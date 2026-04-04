@@ -5,7 +5,7 @@
 [![LangGraph](https://img.shields.io/badge/LangGraph-0.1+-blue.svg)](https://github.com/langchain-ai/langgraph)
 [![Chainlit](https://img.shields.io/badge/Chainlit-1.0+-green.svg)](https://chainlit.io/)
 
-A production-ready framework for orchestrating complex, stateful multi-agent workflows using LangGraph. This project demonstrates how to transition from simple linear LLM chains to sophisticated agentic state machines capable of conditional routing, parallel execution, iterative refinement, and human-in-the-loop interactions.
+production-ready framework for orchestrating complex, stateful multi-agent workflows using LangGraph. This project demonstrates how to transition from simple linear LLM chains to sophisticated agentic state machines capable of conditional routing, parallel execution, iterative refinement, and human-in-the-loop interactions.
 
 ## 🚀 Overview
 
